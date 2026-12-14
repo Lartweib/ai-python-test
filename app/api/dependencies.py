@@ -7,4 +7,7 @@ else:
 
 
 def get_repository(request: Request) -> RequestRepository:
-    return request.app.state.repository
+    repository = getattr(request.app.state, "repository", None)
+    if repository is None:
+        raise RuntimeError("Request repository is not initialized")
+    return repository
